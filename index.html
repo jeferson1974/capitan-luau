@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitán Luau · Tutor pirata de Roblox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏴‍☠️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{--bg:#f3e3b5;--panel:#fff6d6;--ink:#3a2410;--text:#3a2410;--acc:#c0392b;--gold:#e0a419;--me:#cfe8ff;--sea:#3b82c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102e;--panel:#231b4d;--ink:#07041a;--text:#fff3d1;--acc:#ff5a5f;--gold:#ffd23f;--me:#31428f;--sea:#2ec4b6}}
+:root[data-theme="dark"]{--bg:#14102e;--panel:#231b4d;--ink:#07041a;--text:#fff3d1;--acc:#ff5a5f;--gold:#ffd23f;--me:#31428f;--sea:#2ec4b6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:22px/1.25 VT323,ui-monospace,Menlo,Consolas,monospace}
+.px{font-family:"Press Start 2P",ui-monospace,monospace}
+.app{display:flex;flex-direction:column;height:100%;max-width:860px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 14px;flex-wrap:wrap}
+.pir{width:72px;height:72px;flex:none;animation:bob 2s steps(2) infinite;image-rendering:pixelated}
+.pir.talk{animation:bob .3s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.ti{flex:1;min-width:180px}
+.ti h1{font:14px/1.4 "Press Start 2P",monospace;margin:0;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+.ti p{margin:2px 0 6px;opacity:.85}
+.xp{display:flex;align-items:center;gap:8px;font:8px "Press Start 2P",monospace}
+.xp .bar{flex:1;max-width:160px;height:12px;border:3px solid var(--ink);background:var(--panel)}
+.xp i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s steps(6)}
+.hb{display:flex;gap:8px}
+.btn{font:9px "Press Start 2P",monospace;color:var(--text);background:var(--panel);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 10px;cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.sea{height:14px;background:repeating-linear-gradient(90deg,var(--sea) 0 16px,transparent 16px 24px);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);opacity:.9}
+.msgs{flex:1;overflow-y:auto;padding:18px 14px}
+.who{font:8px "Press Start 2P",monospace;margin:0 0 6px;color:var(--gold)}
+.m{margin:0 0 18px;max-width:88%}
+.m.u{margin-left:auto}.m.u .who{text-align:right;color:var(--text)}
+.b{background:var(--panel);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 14px;overflow-wrap:anywhere}
+.m.u .b{background:var(--me)}
+.b p{margin:0 0 .6em}.b p:last-child{margin:0}
+.b ul,.b ol{margin:0 0 .6em;padding-left:1.3em}
+.b h3{font:10px/1.5 "Press Start 2P",monospace;color:var(--gold);margin:.8em 0 .4em}
+.b code{background:var(--ink);color:#d7f7c2;padding:0 5px}
+.b pre{position:relative;background:#0a0f24;color:#d7f7c2;border:3px solid var(--ink);padding:12px;margin:.4em 0 .8em;overflow-x:auto;font-size:20px;line-height:1.15}
+.b pre code{padding:0;background:none}
+.cp{position:absolute;top:4px;right:4px;font:7px "Press Start 2P",monospace;background:var(--gold);color:#1b1b2f;border:2px solid var(--ink);padding:5px;cursor:pointer}
+.cur::after{content:"█";color:var(--gold);animation:bl .6s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.err{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chips .btn{font-size:8px;line-height:1.5;text-align:left}
+.ft{padding:10px 14px 14px;border-top:4px solid var(--ink);background:var(--panel)}
+.box{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;font:inherit;color:var(--text);background:var(--bg);border:4px solid var(--ink);padding:8px 10px;resize:none;outline:0;max-height:140px}
+textarea:focus{border-color:var(--gold)}
+.go{background:var(--acc);color:#fff;font-size:10px;padding:14px 12px}
+.go.stop{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pir,.pir.talk,.cur::after{animation:none}}
+@media (max-width:520px){.m{max-width:96%}.pir{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hd">
+<svg id="pir" class="pir" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg>
+<div class="ti"><h1>CAPITÁN LUAU</h1><p>Tutor pirata de Roblox Studio</p>
+<div class="xp"><span id="rank">GRUMETE</span><div class="bar"><i id="xpb"></i></div></div></div>
+<div class="hb"><button class="btn" id="snd">♪ ON</button><button class="btn" id="nuevo">NUEVA</button><button class="btn" id="tema">TEMA</button></div>
+</header>
+<div class="sea"></div>
+<main class="msgs" id="msgs"><div id="wrap"></div></main>
+<footer class="ft"><div class="box">
+<textarea id="inp" rows="1" placeholder="Pregunta al Capitán…"></textarea>
+<button class="btn go" id="send">¡ZARPAR!</button>
+</div></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var wrap=$('wrap'),msgs=$('msgs'),inp=$('inp'),send=$('send'),pir=$('pir');
+var RANKS=[[0,'GRUMETE'],[3,'MARINERO'],[8,'CONTRAMAESTRE'],[15,'PRIMER OFICIAL'],[25,'CAPITÁN']];
+var TOPICS=[['Mi primer script','Quiero escribir mi primer script en Roblox Studio, explícamelo desde cero.'],['Crear un tycoon','¿Cómo creo un tycoon básico en Roblox?'],['Tabla de puntuación','Enséñame a hacer una tabla de puntuación (leaderstats) con monedas.'],['Puertas y botones','¿Cómo hago una puerta que se abra al tocar un botón?'],['Guardar datos','¿Cómo guardo el progreso de los jugadores con DataStore?'],['Carros y vehículos','¿Cómo hago un carro que los jugadores puedan manejar en Roblox?'],['Peleas y armas','Enséñame a crear un sistema de pelea con una espada que haga daño a otros jugadores.'],['Tiendas y compras','¿Cómo hago una tienda dentro del juego donde se compren objetos con monedas?']];
+var hist=[],sample=null,busy=false,ctrl=null,n=0;
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+n=parseInt(st('xp')||'0',10)||0;
+var th=st('tema');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);
+var snd=st('snd')!=='off',ac=null;
+function lab(){$('snd').textContent=snd?'♪ ON':'♪ OFF'}
+function tone(f,t,d,ty){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty||'square';o.frequency.value=f;g.gain.setValueAtTime(.06,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function sfx(k){if(k==='send'){tone(660,0,.07);tone(880,.07,.09)}else if(k==='done'){tone(523,0,.08);tone(659,.08,.08);tone(784,.16,.14)}else if(k==='rank'){[523,659,784,1047].forEach(function(f,i){tone(f,i*.1,.14)})}else if(k==='err'){tone(200,0,.15,'sawtooth');tone(140,.15,.2,'sawtooth')}}
+/* pirata en pixel art */
+var MAP=['....KKKKKKKK....','...KKKKWWKKKK...','..KKKKWKKWKKKK..','KKKKKKKKKKKKKKKK','...SSSSSSSSSS...','...SSKKSSESSS...','...SSSSSSSSSS...','...SSSSRRSSSS...','..BBBSSSSSSBBB..','..BBBBBBBBBBBB..','...BBBBBBBBBB...','....BBBBBBBB....','.RRRRRRRRRRRRRR.','RRRRRYYRRYYRRRRR','RRRRRRRRRRRRRRRR','RRRRRRRRRRRRRRRR'];
+var PAL={K:'#1b1b2f',W:'#f4f4f4',S:'#e8b88a',E:'#222',R:'#c0392b',Y:'#f1c40f',B:'#5b3a1e'};
+var svg='';MAP.forEach(function(row,y){for(var x=0;x<16;x++){var c=row.charAt(x);if(c!=='.')svg+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[c]+'"/>'}});
+pir.innerHTML=svg;
+function rank(){var i=0;for(var k=0;k<RANKS.length;k++)if(n>=RANKS[k][0])i=k;var nx=RANKS[i+1];$('rank').textContent=RANKS[i][1];$('xpb').style.width=nx?Math.round((n-RANKS[i][0])/(nx[0]-RANKS[i][0])*100)+'%':'100%'}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function inline(t){return t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')}
+function md(src){
+var parts=esc(src).split('```'),out='';
+for(var i=0;i<parts.length;i++){
+if(i%2){out+='<pre><code>'+parts[i].replace(/^[\w+-]*\n/,'').replace(/\n$/,'')+'</code></pre>';continue}
+var lines=parts[i].split('\n'),list=null,para=[],m;
+var fp=function(){if(para.length){out+='<p>'+inline(para.join('<br>'))+'</p>';para=[]}};
+var fl=function(){if(list){out+='</'+list+'>';list=null}};
+for(var j=0;j<lines.length;j++){var l=lines[j];
+if(m=l.match(/^\s*[-*]\s+(.*)/)){fp();if(list!=='ul'){fl();out+='<ul>';list='ul'}out+='<li>'+inline(m[1])+'</li>'}
+else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){fp();if(list!=='ol'){fl();out+='<ol>';list='ol'}out+='<li>'+inline(m[1])+'</li>'}
+else if(m=l.match(/^#{1,4}\s+(.*)/)){fp();fl();out+='<h3>'+inline(m[1])+'</h3>'}
+else if(!l.trim()){fp();fl()}
+else{fl();para.push(l)}}
+fp();fl()}
+return out}
+function el(c,h){var d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d}
+function deco(b){b.querySelectorAll('pre').forEach(function(p){if(p.querySelector('.cp'))return;var x=document.createElement('button');x.className='cp';x.textContent='COPIAR';x.onclick=function(){try{navigator.clipboard.writeText(p.querySelector('code').textContent);x.textContent='¡LISTO!';setTimeout(function(){x.textContent='COPIAR'},1500)}catch(e){}};p.appendChild(x)})}
+function addMsg(role,text){
+var m=el('m '+(role==='user'?'u':'c'));
+m.appendChild(el('who',role==='user'?'TÚ':'CAPITÁN LUAU'));
+var b=el('b');
+if(role==='user')b.textContent=text;else{b.innerHTML=md(text);deco(b)}
+m.appendChild(b);wrap.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return b}
+function hero(){
+wrap.innerHTML='';
+var b=addMsg('c','¡Ahoy, grumete! Soy el **Capitán Luau**, el pirata que más sabe de Roblox. Te enseñaré a construir tus propios juegos, paso a paso. ¿Qué tesoro quieres conseguir hoy?');
+var c=el('chips');
+TOPICS.forEach(function(t){var x=document.createElement('button');x.className='btn';x.textContent=t[0].toUpperCase();x.onclick=function(){go(t[1])};c.appendChild(x)});
+b.appendChild(el('',' ')).appendChild(c)}
+function setBusy(v){busy=v;send.textContent=v?'■ PARAR':'¡ZARPAR!';send.classList.toggle('stop',v);pir.classList.toggle('talk',v)}
+async function go(text){
+text=(text||inp.value).trim();
+if(!text||busy)return;
+inp.value='';inp.style.height='auto';
+if(!hist.length)wrap.innerHTML='';
+sfx('send');hist.push({role:'user',content:text});addMsg('user',text);
+var holder=el('m c');holder.appendChild(el('who','CAPITÁN LUAU'));
+var b=el('b cur');holder.appendChild(b);wrap.appendChild(holder);msgs.scrollTop=msgs.scrollHeight;
+setBusy(true);
+var out='',failed=false;
+try{
+ctrl=new AbortController();
+var arr=hist.slice(-11).map(function(x){return {role:x.role,content:x.content}});
+var resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:arr}),signal:ctrl.signal});
+var data=await resp.json().catch(function(){return {}});
+if(!resp.ok)throw {code:resp.status===429?'rate_limited':'srv',message:data.error};
+out=data.text||'';
+b.innerHTML=md(out);
+}catch(e){
+if(e&&e.text)out=e.text;
+if(!(e&&(e.name==='AbortError'||e.code==='aborted'))){
+failed=true;sfx('err');
+var msg=e&&e.code==='not_granted'?'Necesito tu permiso para usar la IA, grumete.':e&&e.code==='rate_limited'?'¡Calma, marinero! Demasiadas preguntas seguidas. Espera un momento.':(e&&e.message)||'Una tormenta golpeó el barco. Intenta otra vez.';
+var p=document.createElement('p');p.className='err';p.textContent=msg;
+b.classList.remove('cur');b.innerHTML=out?md(out):'';b.appendChild(p)}}
+b.classList.remove('cur');
+if(out&&!failed){b.innerHTML=md(out);deco(b);hist.push({role:'assistant',content:out});var o1=RANKS.filter(function(r){return n>=r[0]}).length;n++;var o2=RANKS.filter(function(r){return n>=r[0]}).length;st('xp',String(n));rank();sfx(o2>o1?'rank':'done')}
+else{hist.pop();if(!out&&!failed)holder.remove()}
+setBusy(false);ctrl=null;msgs.scrollTop=msgs.scrollHeight}
+send.onclick=function(){if(busy){if(ctrl)ctrl.abort()}else go()};
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+inp.addEventListener('input',function(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px'});
+$('nuevo').onclick=function(){if(busy)return;hist=[];hero()};
+$('tema').onclick=function(){var r=document.documentElement,dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#14102e';var t=dark?'light':'dark';r.setAttribute('data-theme',t);st('tema',t)};
+$('snd').onclick=function(){snd=!snd;st('snd',snd?'on':'off');lab();sfx('send')};
+lab();rank();hero();
+})();
+</script>
+</body>
+</html>
