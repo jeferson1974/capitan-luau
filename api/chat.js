@@ -3,6 +3,9 @@
 // La clave NUNCA sale de aquí: se guarda como variable de entorno en Vercel.
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// Modelo de respaldo por si el principal está saturado (error 503) o no existe.
+const FALLBACK = process.env.GEMINI_FALLBACK_MODEL || 'gemini-flash-lite-latest';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SYSTEM =
   'Eres el Capitán Luau, un pirata simpático que enseña a crear juegos en Roblox Studio con Luau. ' +
@@ -65,39 +68,54 @@ module.exports = async function handler(req, res) {
     generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },
   };
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 25000);
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify(body),
-        signal: ctrl.signal,
-      }
-    );
-    const data = await r.json().catch(() => ({}));
+  // Intenta: modelo principal, otra vez el principal y por último el de respaldo.
+  const intentos = [MODEL, MODEL, FALLBACK];
+  const REINTENTABLES = [429, 500, 502, 503, 504];
+  let ultimo = 0;
 
-    if (!r.ok) {
-      console.error('Error de Gemini', r.status, JSON.stringify(data).slice(0, 500));
-      if (r.status === 429) {
-        return res.status(429).json({ error: 'El Capitán está muy ocupado ahora. Intenta de nuevo en un minuto.' });
-      }
-      return res.status(502).json({ error: 'La IA no respondió bien. Intenta otra vez.' });
-    }
+  for (let i = 0; i < intentos.length; i++) {
+    const modelo = intentos[i];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(body),
+          signal: ctrl.signal,
+        }
+      );
+      const data = await r.json().catch(() => ({}));
 
-    const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-    const text = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join('').trim();
-    if (!text) {
-      return res.status(200).json({ text: '¡Por mil rayos! No supe qué responder a eso. ¿Me lo preguntas de otra forma, grumete?' });
+      if (r.ok) {
+        const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const text = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join('').trim();
+        if (!text) {
+          return res.status(200).json({ text: '¡Por mil rayos! No supe qué responder a eso. ¿Me lo preguntas de otra forma, grumete?' });
+        }
+        return res.status(200).json({ text });
+      }
+
+      ultimo = r.status;
+      console.error(`Error de Gemini (${modelo}, intento ${i + 1})`, r.status, JSON.stringify(data).slice(0, 400));
+      // 404 = ese modelo no existe: pasa al siguiente. Errores de clave o petición: no sirve reintentar.
+      if (!REINTENTABLES.includes(r.status) && r.status !== 404) break;
+    } catch (e) {
+      ultimo = e && e.name === 'AbortError' ? 504 : 502;
+      console.error(`Fallo al llamar a Gemini (${modelo}, intento ${i + 1}):`, e && e.message);
+    } finally {
+      clearTimeout(timer);
     }
-    return res.status(200).json({ text });
-  } catch (e) {
-    console.error('Fallo al llamar a Gemini:', e && e.message);
-    const msg = e && e.name === 'AbortError' ? 'La IA tardó demasiado. Intenta de nuevo.' : 'Una tormenta golpeó el barco. Intenta otra vez.';
-    return res.status(504).json({ error: msg });
-  } finally {
-    clearTimeout(timer);
+    if (i < intentos.length - 1) await sleep(700);
   }
+
+  if (ultimo === 429 || ultimo === 503) {
+    return res.status(503).json({ error: 'El Capitán está muy ocupado ahora mismo. Intenta de nuevo en un minuto.' });
+  }
+  if (ultimo === 504) {
+    return res.status(504).json({ error: 'La IA tardó demasiado. Intenta de nuevo.' });
+  }
+  return res.status(502).json({ error: 'La IA no respondió bien. Intenta otra vez.' });
 };
